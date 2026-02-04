@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delta & RLE Web Tool</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h2 { color: #e91e63; }
+        .container { margin-bottom: 30px; }
+        input[type="text"] { width: 300px; }
+        img { max-width: 300px; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Delta & RLE Compression Tool</h1>
+
+    <div class="container">
+        <h2>Teks Input</h2>
+        <form method="post">
+            <input type="text" name="text" placeholder="Masukkan teks...">
+            <button type="submit">Proses Teks</button>
+        </form>
+        {% if hasil.teks %}
+            <p><b>Asli:</b> {{ hasil.teks }}</p>
+            <p><b>Ukuran Asli:</b> {{ hasil.ukuran_asli }} bytes</p>
+            <p><b>Delta Encoding:</b> {{ hasil.delta_encoded }}</p>
+            <p><b>Ukuran:</b> {{ hasil.ukuran_delta }} bytes</p>
+            <p><b>Decode OK:</b> {{ hasil.delta_valid }}</p>
+            <p><b>RLE Encoding:</b> {{ hasil.rle_encoded }}</p>
+            <p><b>Ukuran:</b> {{ hasil.ukuran_rle }} bytes</p>
+            <p><b>Decode OK:</b> {{ hasil.rle_valid }}</p>
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <h2>Upload Gambar (Grayscale)</h2>
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="image">
+            <button type="submit">Proses Gambar</button>
+        </form>
+        {% if hasil.image_result %}
+            <p><b>Ukuran Asli:</b> {{ hasil.image_result.original_bits }} bit</p>
+            <p><b>Setelah Delta Encoding:</b> {{ hasil.image_result.compressed_bits }} bit</p>
+            <p><b>Rasio Kompresi:</b> {{ hasil.image_result.ratio }}</p>
+            <div>
+                <img src="{{ url_for('static', filename='original.png') }}">
+                <img src="{{ url_for('static', filename='delta.png') }}">
+                <img src="{{ url_for('static', filename='decoded.png') }}">
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
